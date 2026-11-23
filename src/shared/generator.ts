@@ -1,20 +1,5 @@
 import { coreConstraints } from "@src/schema/schemaCore";
-import type { ValidConstraints } from "@src/shared/types";
 import { customAlphabet } from "nanoid";
-
-const generatorConstraints = {
-	labelShard: {
-		exactValue: 6,
-	},
-
-	labelTimestampShard: {
-		exactValue: 4,
-	},
-
-	timestampBase: {
-		exactValue: 36,
-	},
-} as const satisfies Record<string, ValidConstraints>;
 
 // biome-ignore lint/security/noSecrets: Not a secret, meant for nanoid custom alphabet
 const nanoid = customAlphabet("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz");
@@ -23,34 +8,55 @@ function generateId(idLength: number = coreConstraints.id.exactValue) {
 	return nanoid(Math.max(1, idLength));
 }
 
-function generateLabel(
-	generateLabelFrom = "label",
-	labelMode: "label" | "label-shard" | "label-timestamp-shard" = "label-shard",
-) {
-	const label = generateLabelFrom
-		.normalize("NFKD")
-		.replace(/[\u0300-\u036f]/g, "")
-		.replace(/[^a-zA-Z0-9]+/g, "-")
-		.replace(/^-+|-+$/g, "")
-		.toLowerCase();
+const labelSeparator = "-"; // or "-", ".", etc.
 
-	switch (labelMode) {
-		case "label":
-			return label;
-		case "label-shard": {
-			const shard = generateId(generatorConstraints.labelShard.exactValue);
-			return `${label}-${shard}`;
-		}
-		case "label-timestamp-shard": {
-			const shard = generateId(generatorConstraints.labelTimestampShard.exactValue);
-			const timestamp = Date.now().toString(generatorConstraints.timestampBase.exactValue);
-			return `${label}-${timestamp}-${shard}`;
-		}
-		default: {
-			const _exhaustive: never = labelMode;
-			throw new Error(`Unhandled label mode: ${String(_exhaustive)}`);
-		}
+const escapedSeparator = labelSeparator.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+
+const removeLeadingSeparators = new RegExp(`^${escapedSeparator}+`, "gu");
+const removeTrailingSeparators = new RegExp(`${escapedSeparator}+$`, "gu");
+const repeatedSeparators = new RegExp(`${escapedSeparator}{2,}`, "gu");
+
+const disallowedLabelCharactersRegex = new RegExp(
+	`[^${coreConstraints.label.allowedCharacter}]+`,
+	"gu",
+);
+
+function slugify(input: string, maxLength: number) {
+	return input
+		.normalize("NFKD") // Normalize unicode characters
+		.replace(/[\u0300-\u036f]/gu, "") // Strip accents
+		.replace(disallowedLabelCharactersRegex, labelSeparator)
+		.replace(repeatedSeparators, labelSeparator)
+		.replace(removeLeadingSeparators, "")
+		.slice(0, maxLength)
+		.replace(removeTrailingSeparators, "")
+		.toLowerCase();
+}
+
+function generateLabel({
+	input,
+	customFallback = "DefaultLabel",
+	mode = "label-shard",
+}: {
+	input: string;
+	customFallback?: string;
+	mode?: "label" | "label-shard";
+}) {
+	let trimLabelLength = coreConstraints.label.maxValue;
+
+	if (mode === "label-shard") {
+		trimLabelLength =
+			coreConstraints.label.maxValue -
+			(coreConstraints.labelShard.exactValue + labelSeparator.length);
 	}
+
+	const slug = slugify(input, trimLabelLength) || slugify(customFallback, trimLabelLength);
+
+	if (mode === "label") {
+		return slug;
+	}
+
+	return `${slug}${labelSeparator}${generateId(coreConstraints.labelShard.exactValue)}`;
 }
 
 export { generateId, generateLabel };

@@ -7,7 +7,11 @@ import type { Logger as DrizzleLogger } from "drizzle-orm";
 import type { Logger as PinoLogger } from "pino";
 import pino from "pino";
 
-const filenameSemantic = generateLabel(`${config.name}-${config.version}-${config.env}`, "label");
+const filenameSemantic = generateLabel({
+	input: `${config.name}-${config.version}-${config.env}`,
+	customFallback: "FILENAME_LABEL_FALLBACK",
+	mode: "label",
+});
 
 function prepareFileTransport() {
 	const file = ensureWritableParentDirectory(path.join(config.logFilePath, filenameSemantic));

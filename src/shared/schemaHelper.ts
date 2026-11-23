@@ -11,8 +11,4 @@ const pairRegister = <TypeRoute extends RouteConfig, TypeEnv extends Env = Env>(
 	return router;
 };
 
-function buildAllowedCharacterRegex(allowedCharacter: string) {
-	return new RegExp(`^[${allowedCharacter}]+$`);
-}
-
-export { buildAllowedCharacterRegex, pairRegister };
+export { pairRegister };

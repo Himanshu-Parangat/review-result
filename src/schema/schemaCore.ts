@@ -7,7 +7,11 @@ const coreConstraints = {
 	},
 	label: {
 		minValue: 4,
+		maxValue: 80,
 		allowedCharacter: "a-zA-Z0-9_-",
+	},
+	labelShard: {
+		exactValue: 6,
 	},
 } as const satisfies Record<string, ValidConstraints>;
 

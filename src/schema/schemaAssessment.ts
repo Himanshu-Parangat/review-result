@@ -1,5 +1,4 @@
 import { z } from "@hono/zod-openapi";
-import { buildAllowedCharacterRegex } from "@src/shared/schemaHelper";
 import type { Brand, ValidConstraints } from "@src/shared/types";
 import { coreConstraints } from "./schemaCore";
 
@@ -24,12 +23,14 @@ const assessmentConstraints = {
 	},
 } as const satisfies Record<string, ValidConstraints>;
 
+const allowedIdCharactersRegex = new RegExp(`^[${coreConstraints.id.allowedCharacter}]+$`, "u");
+
 const assessmentSchema = z.object({
 	assessmentId: z
 		.string()
 		.trim()
 		.length(coreConstraints.id.exactValue)
-		.regex(buildAllowedCharacterRegex(coreConstraints.id.allowedCharacter))
+		.regex(allowedIdCharactersRegex)
 		.pipe(z.custom<AssessmentId>()),
 
 	assessmentSubject: z
