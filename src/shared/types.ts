@@ -8,6 +8,7 @@ type ValidConstraints = Partial<{
 	maxValue: number;
 	exactValue: number;
 	allowedLiteralValue: readonly [string, ...string[]];
+	exactLiteralValue: string;
 	allowedCharacter: string;
 	defaultBooleanValue: boolean;
 	defaultNumberValue: number;
