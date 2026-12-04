@@ -1,39 +1,44 @@
-type Result<DataType, ErrorType extends Error = Error> =
+type Result<DataType, ErrorType = unknown> =
 	| { success: true; data: DataType }
 	| { success: false; error: ErrorType };
 
-function toError(error: unknown): Error {
-	if (error instanceof Error) {
-		return error;
-	}
-	return new Error(String(error), { cause: error });
-}
+type Task<ArgumentsType extends unknown[], ReturnType> = (...args: ArgumentsType) => ReturnType;
 
-async function safe<DataType, ErrorType extends Error = Error>(
-	fn: Promise<DataType> | (() => Promise<DataType>),
-	mapError?: (err: unknown) => ErrorType,
-): Promise<Result<DataType, ErrorType>> {
-	const toErr = (mapError ?? toError) as (err: unknown) => ErrorType;
-	try {
-		if (typeof fn === "function") {
-			return { success: true, data: await fn() };
+function safeSync<ArgumentsTypes extends unknown[], ReturnType, ErrorType = unknown>(
+	fn: Task<ArgumentsTypes, ReturnType>,
+	errorHandler?: (error: unknown) => ErrorType,
+) {
+	return (...args: ArgumentsTypes): Result<ReturnType, ErrorType> => {
+		try {
+			return { success: true, data: fn(...args) };
+		} catch (error) {
+			if (errorHandler) {
+				return { success: false, error: errorHandler(error) };
+			}
+
+			return { success: false, error: error as ErrorType };
 		}
-		return { success: true, data: await fn };
-	} catch (err) {
-		return { success: false, error: toErr(err) };
-	}
+	};
 }
 
-function safeSync<DataType, ErrorType extends Error = Error>(
-	fn: () => DataType,
-	mapError?: (err: unknown) => ErrorType,
-): Result<DataType, ErrorType> {
-	const toErr = (mapError ?? toError) as (err: unknown) => ErrorType;
-	try {
-		return { success: true, data: fn() };
-	} catch (err) {
-		return { success: false, error: toErr(err) };
-	}
+function safeAsync<ArgumentsType extends unknown[], ReturnType, ErrorType = unknown>(
+	fn: Task<ArgumentsType, Promise<ReturnType>>,
+	errorHandler?: (error: unknown) => ErrorType,
+) {
+	return async (...args: ArgumentsType): Promise<Result<ReturnType, ErrorType>> => {
+		try {
+			return { success: true, data: await fn(...args) };
+		} catch (error) {
+			if (errorHandler) {
+				return { success: false, error: errorHandler(error) };
+			}
+
+			return {
+				success: false,
+				error: error as ErrorType,
+			};
+		}
+	};
 }
 
-export { type Result, safe, safeSync };
+export { type Result, safeAsync, safeSync };
