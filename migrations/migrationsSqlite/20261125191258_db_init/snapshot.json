@@ -1,0 +1,107 @@
+{
+	"version": "7",
+	"dialect": "sqlite",
+	"id": "806f0374-2585-48be-a255-d37cba034212",
+	"prevIds": ["00000000-0000-0000-0000-000000000000"],
+	"ddl": [
+		{
+			"name": "assessment",
+			"entityType": "tables"
+		},
+		{
+			"type": "text(25)",
+			"notNull": false,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "assessmentId",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "text(80)",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "assessmentLabel",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "text(255)",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "assessmentSubject",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "text(455)",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "assessmentBody",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "false",
+			"generated": null,
+			"name": "assessmentIsPinned",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": "false",
+			"generated": null,
+			"name": "assessmentIsActive",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "assessmentStartAt",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "integer",
+			"notNull": true,
+			"autoincrement": false,
+			"default": null,
+			"generated": null,
+			"name": "assessmentEndAt",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"columns": ["assessmentId"],
+			"nameExplicit": false,
+			"name": "assessment_pk",
+			"table": "assessment",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["assessmentLabel"],
+			"nameExplicit": false,
+			"name": "assessment_assessmentLabel_unique",
+			"entityType": "uniques",
+			"table": "assessment"
+		}
+	],
+	"renames": []
+}

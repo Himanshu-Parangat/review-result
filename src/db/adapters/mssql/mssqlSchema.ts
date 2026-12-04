@@ -1,11 +1,12 @@
 import { type Assessment, assessmentConstraints } from "@src/schema/schemaAssessment";
 import { coreConstraints } from "@src/schema/schemaCore";
-import { bit, char, mssqlTable, nvarchar } from "drizzle-orm/mssql-core";
+import { bit, char, datetime2, mssqlTable, nvarchar } from "drizzle-orm/mssql-core";
 
 const assessmentTable = mssqlTable("assessment", {
 	assessmentId: char({ length: coreConstraints.id.exactValue })
 		.$type<Assessment["assessmentId"]>()
 		.primaryKey(),
+	assessmentLabel: nvarchar({ length: coreConstraints.label.maxValue }).notNull().unique(),
 	assessmentSubject: nvarchar({
 		length: assessmentConstraints.assessmentSubject.maxValue,
 	}).notNull(),
@@ -18,6 +19,8 @@ const assessmentTable = mssqlTable("assessment", {
 	assessmentIsActive: bit()
 		.default(assessmentConstraints.assessmentIsActive.defaultBooleanValue)
 		.notNull(),
+	assessmentStartAt: datetime2({ mode: "date", precision: 0 }).notNull(),
+	assessmentEndAt: datetime2({ mode: "date", precision: 0 }).notNull(),
 } as const satisfies Record<keyof Assessment, unknown>);
 
 export { assessmentTable };

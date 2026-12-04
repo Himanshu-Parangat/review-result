@@ -1,0 +1,128 @@
+{
+	"version": "2",
+	"dialect": "mssql",
+	"id": "2a68c617-56ff-436a-b746-dacf46d3746c",
+	"prevIds": ["00000000-0000-0000-0000-000000000000"],
+	"ddl": [
+		{
+			"name": "assessment",
+			"entityType": "tables",
+			"schema": "dbo"
+		},
+		{
+			"type": "char(25)",
+			"notNull": true,
+			"generated": null,
+			"identity": null,
+			"name": "assessmentId",
+			"schema": "dbo",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "nvarchar(80)",
+			"notNull": true,
+			"generated": null,
+			"identity": null,
+			"name": "assessmentLabel",
+			"schema": "dbo",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "nvarchar(255)",
+			"notNull": true,
+			"generated": null,
+			"identity": null,
+			"name": "assessmentSubject",
+			"schema": "dbo",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "nvarchar(455)",
+			"notNull": true,
+			"generated": null,
+			"identity": null,
+			"name": "assessmentBody",
+			"schema": "dbo",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "bit",
+			"notNull": true,
+			"generated": null,
+			"identity": null,
+			"name": "assessmentIsPinned",
+			"schema": "dbo",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "bit",
+			"notNull": true,
+			"generated": null,
+			"identity": null,
+			"name": "assessmentIsActive",
+			"schema": "dbo",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "datetime2(0)",
+			"notNull": true,
+			"generated": null,
+			"identity": null,
+			"name": "assessmentStartAt",
+			"schema": "dbo",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"type": "datetime2(0)",
+			"notNull": true,
+			"generated": null,
+			"identity": null,
+			"name": "assessmentEndAt",
+			"schema": "dbo",
+			"entityType": "columns",
+			"table": "assessment"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["assessmentId"],
+			"name": "assessment_pkey",
+			"table": "assessment",
+			"schema": "dbo",
+			"entityType": "pks"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["assessmentLabel"],
+			"name": "assessment_assessmentLabel_key",
+			"schema": "dbo",
+			"table": "assessment",
+			"entityType": "uniques"
+		},
+		{
+			"column": "assessmentIsPinned",
+			"nameExplicit": false,
+			"default": "((0))",
+			"name": "assessment_assessmentIsPinned_default",
+			"entityType": "defaults",
+			"schema": "dbo",
+			"table": "assessment"
+		},
+		{
+			"column": "assessmentIsActive",
+			"nameExplicit": false,
+			"default": "((0))",
+			"name": "assessment_assessmentIsActive_default",
+			"entityType": "defaults",
+			"schema": "dbo",
+			"table": "assessment"
+		}
+	],
+	"renames": []
+}

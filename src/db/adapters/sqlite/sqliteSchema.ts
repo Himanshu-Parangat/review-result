@@ -6,6 +6,7 @@ const assessmentTable = sqliteTable("assessment", {
 	assessmentId: text({ length: coreConstraints.id.exactValue })
 		.$type<Assessment["assessmentId"]>()
 		.primaryKey(),
+	assessmentLabel: text({ length: coreConstraints.label.maxValue }).notNull().unique(),
 	assessmentSubject: text({
 		length: assessmentConstraints.assessmentSubject.maxValue,
 	}).notNull(),
@@ -18,6 +19,8 @@ const assessmentTable = sqliteTable("assessment", {
 	assessmentIsActive: integer({ mode: "boolean" })
 		.default(assessmentConstraints.assessmentIsActive.defaultBooleanValue)
 		.notNull(),
+	assessmentStartAt: integer({ mode: "timestamp" }).notNull(),
+	assessmentEndAt: integer({ mode: "timestamp" }).notNull(),
 } as const satisfies Record<keyof Assessment, unknown>);
 
 export { assessmentTable };

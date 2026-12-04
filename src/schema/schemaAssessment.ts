@@ -24,6 +24,10 @@ const assessmentConstraints = {
 } as const satisfies Record<string, ValidConstraints>;
 
 const allowedIdCharactersRegex = new RegExp(`^[${coreConstraints.id.allowedCharacter}]+$`, "u");
+const allowedLabelCharactersRegex = new RegExp(
+	`^[${coreConstraints.label.allowedCharacter}]+$`,
+	"u",
+);
 
 const assessmentSchema = z.object({
 	assessmentId: z
@@ -32,6 +36,13 @@ const assessmentSchema = z.object({
 		.length(coreConstraints.id.exactValue)
 		.regex(allowedIdCharactersRegex)
 		.pipe(z.custom<AssessmentId>()),
+
+	assessmentLabel: z
+		.string()
+		.trim()
+		.min(coreConstraints.label.minValue)
+		.max(coreConstraints.label.maxValue)
+		.regex(allowedLabelCharactersRegex),
 
 	assessmentSubject: z
 		.string()
@@ -51,6 +62,10 @@ const assessmentSchema = z.object({
 	assessmentIsActive: z
 		.boolean()
 		.default(assessmentConstraints.assessmentIsActive.defaultBooleanValue),
+
+	assessmentStartAt: z.date(),
+
+	assessmentEndAt: z.date(),
 });
 
 type Assessment = z.infer<typeof assessmentSchema>;
