@@ -16,8 +16,8 @@
 		"format:fix": "bunx biome format --write",
 		"lint": "bunx biome lint",
 		"lint:fix": "bunx biome lint --write",
-		"start": "bun src/index.ts",
-		"start:hot": "bun --hot src/index.ts",
+		"start": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} src/index.ts",
+		"start:hot": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} --hot src/index.ts",
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
