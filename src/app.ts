@@ -1,25 +1,11 @@
-import { OpenAPIHono } from "@hono/zod-openapi";
-import { Scalar } from "@scalar/hono-api-reference";
-import { config } from "@src/config";
-import { healthRoute } from "@src/modules/health";
+import { Hono } from "hono";
+import { setupDocs } from "./modules/docs";
+import { healthRoute } from "./modules/health";
 
-const app = new OpenAPIHono({ strict: false });
+const apiRoutes = new Hono({ strict: false }).route("/", healthRoute);
 
-const routes = app.route("/", healthRoute);
+const app = new Hono({ strict: false }).route("/", apiRoutes).route("/", setupDocs(apiRoutes));
 
-if (config.env !== "production") {
-	app.doc31("/openapi.json", {
-		openapi: "3.1.0",
-		info: {
-			title: config.name,
-			version: config.version,
-			description: config.description,
-		},
-	});
+type AppType = typeof app;
 
-	app.get("/docs", Scalar({ url: "/openapi.json" }));
-}
-
-type App = typeof routes;
-
-export { type App, app };
+export { type AppType, app };

@@ -5,7 +5,7 @@ services:
     container_name: bun-runtime
     image: docker.io/oven/bun:latest
     working_dir: /workspace
-    secrets: [mssql_password, valkey_password]
+    secrets: [ mssql_password, valkey_password ]
     environment:
       SERVER_BIND_HOST: 0.0.0.0
       MSSQL_HOST: mssql
@@ -15,7 +15,7 @@ services:
     ports:
       - "127.0.0.1:${SERVER_PORT}:${SERVER_PORT}"
       - "127.0.0.1:4983:4983"
-    networks: [app-network]
+    networks: [ app-network ]
     stdin_open: true
     tty: true
     entrypoint:
@@ -32,7 +32,7 @@ services:
         exec "$$@"
       - --
     command: bash
-    profiles: [bun] 
+    profiles: [ bun ]
 
   mssql:
     container_name: mssql
@@ -40,7 +40,7 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_TCP_PORT: ${MSSQL_PORT}
-    secrets: [mssql_password]
+    secrets: [ mssql_password ]
     entrypoint:
       - /bin/bash
       - -c
@@ -49,13 +49,13 @@ services:
       - "127.0.0.1:${MSSQL_PORT}:${MSSQL_PORT}"
     volumes:
       - mssql-data:/var/opt/mssql
-    networks: [app-network]
-    profiles: [mssql] 
+    networks: [ app-network ]
+    profiles: [ mssql ]
 
   valkey:
     container_name: valkey
     image: docker.io/valkey/valkey:latest
-    secrets: [valkey_password]
+    secrets: [ valkey_password ]
     command:
       - sh
       - -c
@@ -64,8 +64,8 @@ services:
       - "127.0.0.1:${VALKEY_PORT}:${VALKEY_PORT}"
     volumes:
       - valkey-data:/data
-    networks: [app-network]
-    profiles: [valkey] 
+    networks: [ app-network ]
+    profiles: [ valkey ]
 
 networks:
   app-network:

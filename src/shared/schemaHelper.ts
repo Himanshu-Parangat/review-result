@@ -1,16 +1,5 @@
-import type { OpenAPIHono, RouteConfig, RouteHandler, z } from "@hono/zod-openapi";
 import type { Message } from "@src/schema/schemaMessage";
-import type { Env } from "hono";
-
-const pairRegister = <TypeRoute extends RouteConfig, TypeEnv extends Env = Env>(
-	router: OpenAPIHono<TypeEnv>,
-	route: TypeRoute & { getRoutingPath: () => string },
-	handler: RouteHandler<TypeRoute, TypeEnv>,
-) => {
-	router.openAPIRegistry.registerPath(route);
-	router.on(route.method, route.getRoutingPath(), handler as never);
-	return router;
-};
+import type z from "zod";
 
 const defineMessage = <const MeassageType extends Message>(message: MeassageType) => message;
 
@@ -42,4 +31,4 @@ function checkZodCustomIssue<ReasonType extends string>(param: {
 	return param.issue.code === "custom" && param.issue.params?.[REASON_KEY] === param.reason;
 }
 
-export { addZodCustomIssue, checkZodCustomIssue, defineMessage, pairRegister };
+export { addZodCustomIssue, checkZodCustomIssue, defineMessage };

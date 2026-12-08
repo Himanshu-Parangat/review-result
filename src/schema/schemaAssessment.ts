@@ -1,8 +1,7 @@
-import { z } from "@hono/zod-openapi";
 import { addZodCustomIssue } from "@src/shared/schemaHelper";
 import { parseDuration } from "@src/shared/time";
 import type { Brand, ValidConstraints } from "@src/shared/types";
-import type { RefinementCtx } from "zod";
+import { type RefinementCtx, z } from "zod";
 import { coreConstraints } from "./schemaCore";
 
 type AssessmentId = Brand<string, "assessmentId">;

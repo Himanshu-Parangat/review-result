@@ -1,4 +1,6 @@
-import { z } from "@hono/zod-openapi";
+import type { ContentfulStatusCode } from "hono/utils/http-status";
+
+import z from "zod";
 
 const httpStatusSchema = z.enum({
 	ok: 200,
@@ -6,7 +8,7 @@ const httpStatusSchema = z.enum({
 	badRequest: 400,
 	notFound: 404,
 	internalServerError: 500,
-});
+} as const satisfies Record<string, ContentfulStatusCode>);
 
 const httpStatusCode = httpStatusSchema.enum;
 

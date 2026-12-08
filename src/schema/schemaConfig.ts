@@ -1,5 +1,5 @@
-import { z } from "@hono/zod-openapi";
 import type { ValidConstraints } from "@src/shared/types";
+import z from "zod";
 
 const SEMVER_REGEX = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/u;
 
