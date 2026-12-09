@@ -1,9 +1,9 @@
+import { mapMssqlError } from "@src/db/adapters/mssql/mssqlError";
+import { assessmentTable } from "@src/db/adapters/mssql/mssqlSchema";
+import { mssqlDb } from "@src/db/adapters/mssql/mssqlSetup";
 import type { SupportedDbOperations } from "@src/db/dbOperations";
 import { safeAsync } from "@src/shared/errorHelper";
 import { asc, eq } from "drizzle-orm";
-import { mapMssqlError } from "./mssqlError";
-import { assessmentTable } from "./mssqlSchema";
-import { mssqlDb } from "./mssqlSetup";
 
 const getAssessment: SupportedDbOperations["assessment"]["get"] = safeAsync(
 	async (assessmentId) => {

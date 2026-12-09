@@ -1,9 +1,9 @@
+import { mapSqliteError } from "@src/db/adapters/sqlite/sqliteError";
+import { assessmentTable } from "@src/db/adapters/sqlite/sqliteSchema";
+import { sqliteDb } from "@src/db/adapters/sqlite/sqliteSetup";
 import type { SupportedDbOperations } from "@src/db/dbOperations";
 import { safeAsync } from "@src/shared/errorHelper";
 import { asc, eq } from "drizzle-orm";
-import { mapSqliteError } from "./sqliteError";
-import { assessmentTable } from "./sqliteSchema";
-import { sqliteDb } from "./sqliteSetup";
 
 const getAssessment: SupportedDbOperations["assessment"]["get"] = safeAsync(
 	async (assessmentId) => {
