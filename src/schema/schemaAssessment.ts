@@ -83,7 +83,9 @@ const assessmentSchema = z
 			.trim()
 			.length(coreConstraints.id.exactValue)
 			.regex(allowedIdCharactersRegex)
-			.pipe(z.custom<AssessmentId>()),
+			.meta({
+				description: "Unique assessment identifier",
+			}) as unknown as z.ZodType<AssessmentId, string>,
 
 		assessmentLabel: z
 			.string()
