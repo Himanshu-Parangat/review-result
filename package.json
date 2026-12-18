@@ -4,21 +4,21 @@
 	"version": "0.1.0",
 	"description": "scheduling assessments, conducting interactive structured evaluations, and reviewing assessment results.",
 	"scripts": {
-		"check": "bunx biome check && tsc --noEmit",
-		"check:fix": "bunx biome check --write && tsc --noEmit",
-		"db:mssql:ensure": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} src/db/adapters/mssql/mssqlEnsureDatabase.ts",
-		"db:mssql:ensure:print": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} src/db/adapters/mssql/mssqlEnsureDatabase.ts --print",
-		"db:mssql:generate": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} drizzle-kit generate --config='./src/db/adapters/mssql/mssqlConfig.ts'",
-		"db:mssql:migrate": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} drizzle-kit migrate --config='./src/db/adapters/mssql/mssqlConfig.ts'",
-		"db:sqlite:generate": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} drizzle-kit generate --config='./src/db/adapters/sqlite/sqliteConfig.ts'",
-		"db:sqlite:migrate": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} drizzle-kit migrate --config='./src/db/adapters/sqlite/sqliteConfig.ts'",
+		"check": "bunx biome check && bun run typecheck",
+		"check:fix": "bunx biome check --write && bun run typecheck",
+		"db:mssql:ensure": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} server/db/adapters/mssql/mssqlEnsureDatabase.ts",
+		"db:mssql:ensure:print": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} server/db/adapters/mssql/mssqlEnsureDatabase.ts --print",
+		"db:mssql:generate": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} drizzle-kit generate --config='./server/db/adapters/mssql/mssqlConfig.ts'",
+		"db:mssql:migrate": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} drizzle-kit migrate --config='./server/db/adapters/mssql/mssqlConfig.ts'",
+		"db:sqlite:generate": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} drizzle-kit generate --config='./server/db/adapters/sqlite/sqliteConfig.ts'",
+		"db:sqlite:migrate": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} drizzle-kit migrate --config='./server/db/adapters/sqlite/sqliteConfig.ts'",
 		"format": "bunx biome format",
 		"format:fix": "bunx biome format --write",
 		"lint": "bunx biome lint",
 		"lint:fix": "bunx biome lint --write",
-		"start": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} src/index.ts",
-		"start:hot": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} --hot src/index.ts",
-		"typecheck": "tsc --noEmit"
+		"start": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} server/index.ts",
+		"start:hot": "bun --env-file=.env.${NODE_ENV:?NODE_ENV is required} --hot server/index.ts",
+		"typecheck": "tsc -p server && tsc -p client"
 	},
 	"dependencies": {
 		"@scalar/hono-api-reference": "^0.12.30",
@@ -36,7 +36,13 @@
 		"@biomejs/biome": "2.6.10",
 		"@types/bun": "^1.4.5",
 		"@types/mssql": "^12.3.2",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
+		"bun-plugin-tailwind": "^0.1.2",
 		"drizzle-kit": "^1.0.0-rc.5-ab785fc",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"tailwindcss": "^4.3.5",
 		"typescript": "^7.0.2"
 	}
 }
