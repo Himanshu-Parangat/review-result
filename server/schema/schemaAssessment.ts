@@ -1,10 +1,8 @@
 import { coreConstraints } from "@server/schema/schemaCore";
 import { addZodCustomIssue } from "@server/shared/schemaHelper";
 import { parseDuration } from "@server/shared/time";
-import type { Brand, ValidConstraints } from "@server/shared/types";
+import type { ValidConstraints } from "@server/shared/types";
 import { type RefinementCtx, z } from "zod";
-
-type AssessmentId = Brand<string, "assessmentId">;
 
 const assessmentConstraints = {
 	assessmentSubject: {
@@ -83,9 +81,10 @@ const assessmentSchema = z
 			.trim()
 			.length(coreConstraints.id.exactValue)
 			.regex(allowedIdCharactersRegex)
+			.brand<"assessmentId">()
 			.meta({
 				description: "Unique assessment identifier",
-			}) as unknown as z.ZodType<AssessmentId, string>,
+			}),
 
 		assessmentLabel: z
 			.string()

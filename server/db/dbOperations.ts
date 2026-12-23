@@ -2,13 +2,15 @@ import { config } from "@server/config";
 import type { Assessment } from "@server/schema/schemaAssessment";
 import type { Config } from "@server/schema/schemaConfig";
 import type { Result } from "@server/shared/errorHelper";
-import type { SubsetOf } from "@server/shared/types";
+import z from "zod";
 
-interface DbError {
-	reason: "conflict" | "retryable" | "invalid" | "fatal" | "unknown";
-	cause: string;
-	dialect: SubsetOf<Config["dbMode"], "sqlite" | "mssql">;
-}
+const dbError = z.object({
+	cause: z.string(),
+	dialect: z.enum(["sqlite", "mssql"] as const satisfies readonly Config["dbMode"][]),
+	reason: z.enum(["conflict", "retryable", "invalid", "fatal", "unknown"]),
+});
+
+type DbError = z.output<typeof dbError>;
 
 interface SupportedDbOperations {
 	assessment: {
