@@ -53,7 +53,10 @@ const result = configSchema.safeParse(rawConfig);
 
 if (!result.success) {
 	const message = result.error.issues
-		.map((issue) => `• ${issue.path.join(".")}: ${issue.message}, input ${issue.input}`)
+		.map(
+			(issue) =>
+				`• ${issue.path.join(".")}: ${issue.message}, input ${JSON.stringify(issue.input)}`,
+		)
 		.join("\n");
 
 	throw new Error(`Invalid environment configuration:\n${message}`);

@@ -2,15 +2,19 @@ import type { Prettify } from "@server/shared/types";
 import type { Context, TypedResponse } from "hono";
 import type { BlankEnv, Env } from "hono/types";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
+import type { JSONParsed } from "hono/utils/types";
 import { type DescribeRouteOptions, describeRoute, resolver } from "hono-openapi";
 import type { z } from "zod";
 
-type ZodOpenApiResponseSpecMap = {
-	[StatusCode in ContentfulStatusCode]?: {
-		description: string;
-		schema: z.ZodType;
-	};
-};
+type ZodOpenApiResponseSpecMap = Partial<
+	Record<
+		ContentfulStatusCode,
+		{
+			description: string;
+			schema: z.ZodType;
+		}
+	>
+>;
 
 type ZodOpenApiRouteSpec<
 	ZodOpenApiResponseMap extends ZodOpenApiResponseSpecMap = ZodOpenApiResponseSpecMap,
@@ -18,7 +22,7 @@ type ZodOpenApiRouteSpec<
 
 type DocumentedResponse<ResponseSpecMap extends ZodOpenApiResponseSpecMap> = {
 	[StatusCode in keyof ResponseSpecMap & ContentfulStatusCode]: TypedResponse<
-		z.output<NonNullable<ResponseSpecMap[StatusCode]>["schema"]>,
+		JSONParsed<z.output<NonNullable<ResponseSpecMap[StatusCode]>["schema"]>>,
 		StatusCode,
 		"json"
 	>;
@@ -36,7 +40,10 @@ type EnsureAllDocumentedStatusesReturned<
 	> extends infer MissingCodes
 		? [MissingCodes] extends [never]
 			? unknown
-			: { error: "Documented status codes the handler never returns"; missing: MissingCodes }
+			: {
+					error: "Documented status codes the handler never returns";
+					missing: MissingCodes;
+				}
 		: never;
 
 type EnsureNoExtraKeys<Shape, Actual> = (
@@ -49,7 +56,10 @@ type EnsureNoExtraKeys<Shape, Actual> = (
 ) extends infer ExtraKeys
 	? [ExtraKeys] extends [never]
 		? unknown
-		: { error: "Response body has keys that are not in the schema"; extra: ExtraKeys }
+		: {
+				error: "Response body has keys that are not in the schema";
+				extra: ExtraKeys;
+			}
 	: never;
 
 type RouteHandler<
@@ -65,7 +75,13 @@ type RouteHandler<
 		status: StatusCode,
 		body: Body &
 			EnsureNoExtraKeys<z.output<NonNullable<ResponseSpecMap[StatusCode]>["schema"]>, Body>,
-	) => TypedResponse<Body, StatusCode, "json">;
+	) => TypedResponse<
+		JSONParsed<
+			Body & EnsureNoExtraKeys<z.output<NonNullable<ResponseSpecMap[StatusCode]>["schema"]>, Body>
+		>,
+		StatusCode,
+		"json"
+	>;
 }) => AllowedReturnTypes;
 
 function defineRoute<
@@ -84,7 +100,9 @@ function defineRoute<
 	for (const [statusCode, responseMapEntry] of Object.entries(routeSpec.responses)) {
 		responses[statusCode] = {
 			description: responseMapEntry.description,
-			content: { "application/json": { schema: resolver(responseMapEntry.schema) } },
+			content: {
+				"application/json": { schema: resolver(responseMapEntry.schema) },
+			},
 		};
 	}
 
@@ -93,7 +111,11 @@ function defineRoute<
 	const wrapped = (c: Context<EnvType>): AllowedReturnTypes =>
 		handler({
 			context: c,
-			respond: (status, body) => c.json(body as never, status) as never,
+			respond: <const StatusCode extends ContentfulStatusCode, const Body>(
+				status: StatusCode,
+				body: Body,
+			): TypedResponse<JSONParsed<Body>, StatusCode, "json"> =>
+				c.json<Body, StatusCode>(body, status),
 		});
 
 	return { docs, handler: wrapped };

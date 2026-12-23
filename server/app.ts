@@ -1,4 +1,4 @@
-import { Scalar } from "@scalar/hono-api-reference";
+import { Scalar as scalarDocs } from "@scalar/hono-api-reference";
 import { config } from "@server/config";
 import { healthRoute } from "@server/modules/health";
 import type { Config } from "@server/schema/schemaConfig";
@@ -33,7 +33,7 @@ if (docsEnabled[config.env]) {
 				},
 			}),
 		)
-		.get(docsPaths.scalar, Scalar({ url: docsPaths.openApiJson }));
+		.get(docsPaths.scalar, scalarDocs({ url: docsPaths.openApiJson }));
 }
 
 type AppType = typeof apiRoutes;

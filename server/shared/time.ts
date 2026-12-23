@@ -33,7 +33,7 @@ const VALID_DURATION = /^(?:\s*\d+(?:\.\d+)?\s*[a-z]+)+$/u;
 const DURATION_PART = /(?<num>\d+(?:\.\d+)?)\s*(?<unit>[a-z]+)/gu;
 
 /** "2h 30m", "3 min", "1 day 4 hours", "500ms" -> milliseconds */
-function parseDuration(input: string): number {
+function parseDuration(input: string) {
 	const text = input.toLowerCase().trim();
 
 	if (!VALID_DURATION.test(text)) {

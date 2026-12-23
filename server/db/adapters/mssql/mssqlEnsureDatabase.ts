@@ -30,6 +30,14 @@ If sqlcmd is not installed, run this SQL in any SQL client instead
 	logger.info(message);
 }
 
+async function closePool(pool: mssql.ConnectionPool) {
+	try {
+		await pool.close();
+	} catch (error) {
+		logger.warn({ err: error }, "Failed to close MSSQL master pool");
+	}
+}
+
 async function ensureDatabase() {
 	const { database } = mssqlConnectionConfig;
 
@@ -49,9 +57,7 @@ async function ensureDatabase() {
 			cause: error,
 		});
 	} finally {
-		await pool.close().catch((error) => {
-			logger.warn({ err: error }, "Failed to close MSSQL master pool");
-		});
+		await closePool(pool);
 	}
 	logger.info({ db: database }, "MSSQL database ensured");
 }

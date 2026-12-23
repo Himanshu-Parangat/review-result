@@ -1,6 +1,5 @@
 type Result<DataType, ErrorType = unknown> =
-	| { success: true; data: DataType }
-	| { success: false; error: ErrorType };
+	{ success: true; data: DataType } | { success: false; error: ErrorType };
 
 type Task<ArgumentsType extends unknown[], ReturnType> = (...args: ArgumentsType) => ReturnType;
 

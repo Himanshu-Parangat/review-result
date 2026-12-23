@@ -24,11 +24,11 @@ function addZodCustomIssue<ReasonType extends string>(param: {
 	});
 }
 
-function checkZodCustomIssue<ReasonType extends string>(param: {
+function isZodCustomIssue<ReasonType extends string>(param: {
 	issue: z.core.$ZodIssue;
 	reason: ReasonType;
 }) {
 	return param.issue.code === "custom" && param.issue.params?.[REASON_KEY] === param.reason;
 }
 
-export { addZodCustomIssue, checkZodCustomIssue, defineMessage };
+export { addZodCustomIssue, defineMessage, isZodCustomIssue };
