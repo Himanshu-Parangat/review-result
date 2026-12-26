@@ -1,8 +1,10 @@
-import { coreConstraints } from "@server/schema/schemaCore";
+import { coreConstraints } from "@server/schema/schemaCore.ts";
 import { customAlphabet } from "nanoid";
 
-// biome-ignore lint/security/noSecrets: Not a secret, meant for nanoid custom alphabet
-const nanoid = customAlphabet("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz");
+const nanoid = customAlphabet(
+	// biome-ignore lint/security/noSecrets: Not a secret, meant for nanoid custom alphabet
+	"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+);
 
 function generateId(idLength: number = coreConstraints.id.exactValue) {
 	return nanoid(Math.max(1, idLength));
@@ -50,7 +52,8 @@ function generateLabel({
 			(coreConstraints.labelShard.exactValue + labelSeparator.length);
 	}
 
-	const slug = slugify(input, trimLabelLength) || slugify(customFallback, trimLabelLength);
+	const slug =
+		slugify(input, trimLabelLength) || slugify(customFallback, trimLabelLength);
 
 	if (mode === "label") {
 		return slug;

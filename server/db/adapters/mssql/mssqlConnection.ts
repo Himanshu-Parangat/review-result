@@ -1,4 +1,4 @@
-import { config } from "@server/config";
+import { config } from "@server/config.ts";
 import type mssql from "mssql";
 
 const mssqlConnectionConfig = {

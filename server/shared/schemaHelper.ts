@@ -1,7 +1,9 @@
-import type { Message } from "@server/schema/schemaMessage";
+import type { Message } from "@server/schema/schemaMessage.ts";
 import type z from "zod";
 
-const defineMessage = <const MeassageType extends Message>(message: MeassageType) => message;
+const defineMessage = <const MeassageType extends Message>(
+	message: MeassageType,
+) => message;
 
 const REASON_KEY = "reason";
 const CAUSE_KEY = "cause";
@@ -28,7 +30,10 @@ function isZodCustomIssue<ReasonType extends string>(param: {
 	issue: z.core.$ZodIssue;
 	reason: ReasonType;
 }) {
-	return param.issue.code === "custom" && param.issue.params?.[REASON_KEY] === param.reason;
+	return (
+		param.issue.code === "custom" &&
+		param.issue.params?.[REASON_KEY] === param.reason
+	);
 }
 
 export { addZodCustomIssue, defineMessage, isZodCustomIssue };

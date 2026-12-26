@@ -1,8 +1,7 @@
-// biome-ignore lint/correctness/noNodejsModules: running on Bun
 import path from "node:path";
-import { config } from "@server/config";
-import { ensureWritableParentDirectory } from "@server/shared/filesystem";
-import { generateLabel } from "@server/shared/generator";
+import { config } from "@server/config.ts";
+import { ensureWritableParentDirectory } from "@server/shared/filesystem.ts";
+import { generateLabel } from "@server/shared/generator.ts";
 import type { Logger as DrizzleLogger } from "drizzle-orm";
 import type { Logger as PinoLogger } from "pino";
 import pino from "pino";
@@ -14,7 +13,9 @@ const filenameSemantic = generateLabel({
 });
 
 function prepareFileTransport() {
-	const file = ensureWritableParentDirectory(path.join(config.logFilePath, filenameSemantic));
+	const file = ensureWritableParentDirectory(
+		path.join(config.logFilePath, filenameSemantic),
+	);
 
 	return {
 		target: "pino-roll",
@@ -62,7 +63,12 @@ function prepareBaseLoggerOptions() {
 		},
 		timestamp: pino.stdTimeFunctions.isoTime,
 		redact: {
-			paths: ["req.headers.authorization", "req.headers.cookie", "*.password", "*.token"],
+			paths: [
+				"req.headers.authorization",
+				"req.headers.cookie",
+				"*.password",
+				"*.token",
+			],
 			censor: "[REDACTED]",
 		},
 	} as const satisfies pino.LoggerOptions;

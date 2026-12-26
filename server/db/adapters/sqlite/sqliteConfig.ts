@@ -1,9 +1,8 @@
-import { config } from "@server/config";
-import { resolveSqliteDatabasePath } from "@server/db/adapters/sqlite/sqliteConnection";
-import { ensureWritableDirectory } from "@server/shared/filesystem";
+import { config } from "@server/config.ts";
+import { resolveSqliteDatabasePath } from "@server/db/adapters/sqlite/sqliteConnection.ts";
+import { ensureWritableDirectory } from "@server/shared/filesystem.ts";
 import { defineConfig } from "drizzle-kit";
 
-// biome-ignore lint/style/noDefaultExport: Required by Drizzle-kit
 export default defineConfig({
 	schema: "src/db/adapters/sqlite/sqliteSchema.ts",
 	out: ensureWritableDirectory(config.sqliteMigrationPath),

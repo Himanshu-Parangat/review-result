@@ -1,4 +1,4 @@
-import type { ValidConstraints } from "@server/shared/types";
+import type { ValidConstraints } from "@server/shared/types.ts";
 
 const coreConstraints = {
 	id: {

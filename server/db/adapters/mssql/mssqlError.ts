@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/style/noMagicNumbers: mssql error codes */
-import type { DbError } from "@server/db/dbOperations";
+import type { DbError } from "@server/db/dbOperations.ts";
 import { DrizzleQueryError } from "drizzle-orm";
 import { type MSSQL_ERROR_CODE, MSSQLError, RequestError } from "mssql";
 
@@ -99,7 +99,12 @@ function mapMssqlError(error: unknown): DbError {
 
 	const cause = originalError.message;
 
-	const code = originalError.code as MSSQL_ERROR_CODE | "EPARAM" | "ENAME" | "EJSON";
+	// biome-ignore lint/nursery/noUnsafeTypeAssertion: The MSSQL driver emits additional error codes not included in `MSSQL_ERROR_CODE`.
+	const code = originalError.code as
+		| MSSQL_ERROR_CODE
+		| "EPARAM"
+		| "ENAME"
+		| "EJSON";
 
 	switch (code) {
 		case "EREQUEST":

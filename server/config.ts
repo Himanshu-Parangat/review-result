@@ -1,4 +1,4 @@
-import { type Config, configSchema } from "@server/schema/schemaConfig";
+import { type Config, configSchema } from "@server/schema/schemaConfig.ts";
 import packageJson from "../package.json" with { type: "json" };
 
 const { env } = import.meta;

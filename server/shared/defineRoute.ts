@@ -1,9 +1,13 @@
-import type { Prettify } from "@server/shared/types";
+import type { Prettify } from "@server/shared/types.ts";
 import type { Context, TypedResponse } from "hono";
 import type { BlankEnv, Env } from "hono/types";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import type { JSONParsed } from "hono/utils/types";
-import { type DescribeRouteOptions, describeRoute, resolver } from "hono-openapi";
+import {
+	type DescribeRouteOptions,
+	describeRoute,
+	resolver,
+} from "hono-openapi";
 import type { z } from "zod";
 
 type ZodOpenApiResponseSpecMap = Partial<
@@ -17,8 +21,11 @@ type ZodOpenApiResponseSpecMap = Partial<
 >;
 
 type ZodOpenApiRouteSpec<
-	ZodOpenApiResponseMap extends ZodOpenApiResponseSpecMap = ZodOpenApiResponseSpecMap,
-> = Prettify<Omit<DescribeRouteOptions, "responses"> & { responses: ZodOpenApiResponseMap }>;
+	ZodOpenApiResponseMap extends
+		ZodOpenApiResponseSpecMap = ZodOpenApiResponseSpecMap,
+> = Prettify<
+	Omit<DescribeRouteOptions, "responses"> & { responses: ZodOpenApiResponseMap }
+>;
 
 type DocumentedResponse<ResponseSpecMap extends ZodOpenApiResponseSpecMap> = {
 	[StatusCode in keyof ResponseSpecMap & ContentfulStatusCode]: TypedResponse<
@@ -50,7 +57,11 @@ type EnsureNoExtraKeys<Shape, Actual> = (
 	Actual extends object
 		? Exclude<
 				keyof Actual,
-				Shape extends unknown ? (Actual extends Shape ? keyof Shape : never) : never
+				Shape extends unknown
+					? Actual extends Shape
+						? keyof Shape
+						: never
+					: never
 			>
 		: never
 ) extends infer ExtraKeys
@@ -70,14 +81,23 @@ type RouteHandler<
 	context: Omit<Context<EnvType>, "json" | "text" | "html">;
 	respond: <
 		const StatusCode extends keyof ResponseSpecMap & ContentfulStatusCode,
-		const Body extends z.output<NonNullable<ResponseSpecMap[StatusCode]>["schema"]>,
+		const Body extends z.output<
+			NonNullable<ResponseSpecMap[StatusCode]>["schema"]
+		>,
 	>(
 		status: StatusCode,
 		body: Body &
-			EnsureNoExtraKeys<z.output<NonNullable<ResponseSpecMap[StatusCode]>["schema"]>, Body>,
+			EnsureNoExtraKeys<
+				z.output<NonNullable<ResponseSpecMap[StatusCode]>["schema"]>,
+				Body
+			>,
 	) => TypedResponse<
 		JSONParsed<
-			Body & EnsureNoExtraKeys<z.output<NonNullable<ResponseSpecMap[StatusCode]>["schema"]>, Body>
+			Body &
+				EnsureNoExtraKeys<
+					z.output<NonNullable<ResponseSpecMap[StatusCode]>["schema"]>,
+					Body
+				>
 		>,
 		StatusCode,
 		"json"
@@ -97,7 +117,9 @@ function defineRoute<
 ) {
 	const responses: DescribeRouteOptions["responses"] = {};
 
-	for (const [statusCode, responseMapEntry] of Object.entries(routeSpec.responses)) {
+	for (const [statusCode, responseMapEntry] of Object.entries(
+		routeSpec.responses,
+	)) {
 		responses[statusCode] = {
 			description: responseMapEntry.description,
 			content: {

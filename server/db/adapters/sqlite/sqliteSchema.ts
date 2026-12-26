@@ -1,12 +1,17 @@
-import { type Assessment, assessmentConstraints } from "@server/schema/schemaAssessment";
-import { coreConstraints } from "@server/schema/schemaCore";
+import {
+	type Assessment,
+	assessmentConstraints,
+} from "@server/schema/schemaAssessment.ts";
+import { coreConstraints } from "@server/schema/schemaCore.ts";
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 const assessmentTable = sqliteTable("assessment", {
 	assessmentId: text({ length: coreConstraints.id.exactValue })
 		.$type<Assessment["assessmentId"]>()
 		.primaryKey(),
-	assessmentLabel: text({ length: coreConstraints.label.maxValue }).notNull().unique(),
+	assessmentLabel: text({ length: coreConstraints.label.maxValue })
+		.notNull()
+		.unique(),
 	assessmentSubject: text({
 		length: assessmentConstraints.assessmentSubject.maxValue,
 	}).notNull(),

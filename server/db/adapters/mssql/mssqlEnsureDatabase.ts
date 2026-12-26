@@ -1,5 +1,5 @@
-import { mssqlConnectionConfig } from "@server/db/adapters/mssql/mssqlConnection";
-import { drizzleLogger, logger } from "@server/shared/logger";
+import { mssqlConnectionConfig } from "@server/db/adapters/mssql/mssqlConnection.ts";
+import { drizzleLogger, logger } from "@server/shared/logger.ts";
 import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-mssql";
 import mssql from "mssql";
@@ -43,7 +43,8 @@ async function ensureDatabase() {
 
 	const pool = new mssql.ConnectionPool({
 		...mssqlConnectionConfig,
-		password: Bun.env["MSSQL_MASTER_PASSWORD"] ?? mssqlConnectionConfig.password,
+		password:
+			Bun.env["MSSQL_MASTER_PASSWORD"] ?? mssqlConnectionConfig.password,
 		database: "master",
 	});
 

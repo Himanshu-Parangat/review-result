@@ -18,7 +18,9 @@ function expandWindowsEnvs(filePath: string): string {
 		const value = import.meta.env[name];
 
 		if (value === undefined || value === "") {
-			throw new Error(`Environment variable "${name}" is not set (from path: ${filePath})`);
+			throw new Error(
+				`Environment variable "${name}" is not set (from path: ${filePath})`,
+			);
 		}
 
 		return value;
@@ -31,12 +33,18 @@ function resolvePath(filePath: string) {
 
 function ensureDirectoryIsWritable(directoryPath: string) {
 	try {
+		// biome-ignore lint/nursery/noSyncMethods: runs only at startup, before serving requests
 		mkdirSync(directoryPath, { recursive: true });
+
+		// biome-ignore lint/nursery/noSyncMethods: runs only at startup, before serving requests
 		accessSync(directoryPath, constants.W_OK);
 	} catch (error) {
-		throw new Error(`Directory "${directoryPath}" is missing or not writable: ${error}`, {
-			cause: error,
-		});
+		throw new Error(
+			`Directory "${directoryPath}" is missing or not writable: ${error}`,
+			{
+				cause: error,
+			},
+		);
 	}
 }
 

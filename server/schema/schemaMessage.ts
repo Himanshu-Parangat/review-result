@@ -21,7 +21,13 @@ const messageActionsSchema = z.union([
 	z.tuple([messageActionSchema, messageActionSchema, messageActionSchema]),
 ]);
 
-const messageSeveritySchema = z.enum(["success", "error", "warning", "info", "accent"]);
+const messageSeveritySchema = z.enum([
+	"success",
+	"error",
+	"warning",
+	"info",
+	"accent",
+]);
 
 const createMessageSchema = <CodeType extends string = string>() =>
 	z.object({

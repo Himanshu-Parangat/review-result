@@ -1,7 +1,7 @@
-import { coreConstraints } from "@server/schema/schemaCore";
-import { addZodCustomIssue } from "@server/shared/schemaHelper";
-import { parseDuration } from "@server/shared/time";
-import type { ValidConstraints } from "@server/shared/types";
+import { coreConstraints } from "@server/schema/schemaCore.ts";
+import { addZodCustomIssue } from "@server/shared/schemaHelper.ts";
+import { parseDuration } from "@server/shared/time.ts";
+import type { ValidConstraints } from "@server/shared/types.ts";
 import { type RefinementCtx, z } from "zod";
 
 const assessmentConstraints = {
@@ -24,7 +24,10 @@ const assessmentConstraints = {
 	},
 } as const satisfies Record<string, ValidConstraints>;
 
-const allowedIdCharactersRegex = new RegExp(`^[${coreConstraints.id.allowedCharacter}]+$`, "u");
+const allowedIdCharactersRegex = new RegExp(
+	`^[${coreConstraints.id.allowedCharacter}]+$`,
+	"u",
+);
 const allowedLabelCharactersRegex = new RegExp(
 	`^[${coreConstraints.label.allowedCharacter}]+$`,
 	"u",
@@ -36,7 +39,11 @@ const assessmentCustomErrorCode = z.enum([
 	"assessmentMinimumDuration",
 ]);
 
-function assessmentStartBeforeEnd(ctx: RefinementCtx, startAt: Date, endAt: Date) {
+function assessmentStartBeforeEnd(
+	ctx: RefinementCtx,
+	startAt: Date,
+	endAt: Date,
+) {
 	if (startAt instanceof Date && endAt instanceof Date && startAt >= endAt) {
 		addZodCustomIssue({
 			ctx,
@@ -58,10 +65,15 @@ function assessmentMustBeInFuture(ctx: RefinementCtx, startAt: Date) {
 	}
 }
 
-function assessmentMinimumDuration(ctx: RefinementCtx, startAt: Date, endAt: Date) {
+function assessmentMinimumDuration(
+	ctx: RefinementCtx,
+	startAt: Date,
+	endAt: Date,
+) {
 	if (startAt instanceof Date && endAt instanceof Date) {
 		const difference = endAt.getTime() - startAt.getTime();
-		const minDuration = assessmentConstraints.assessmentMinimumDuration.exactLiteralValue;
+		const minDuration =
+			assessmentConstraints.assessmentMinimumDuration.exactLiteralValue;
 		const minDurationMs = parseDuration(minDuration);
 		if (difference < minDurationMs) {
 			addZodCustomIssue({
@@ -118,7 +130,11 @@ const assessmentSchema = z
 	})
 	.superRefine((data, ctx) => {
 		assessmentStartBeforeEnd(ctx, data.assessmentStartAt, data.assessmentEndAt);
-		assessmentMinimumDuration(ctx, data.assessmentStartAt, data.assessmentEndAt);
+		assessmentMinimumDuration(
+			ctx,
+			data.assessmentStartAt,
+			data.assessmentEndAt,
+		);
 		assessmentMustBeInFuture(ctx, data.assessmentStartAt);
 	});
 
@@ -150,7 +166,11 @@ const assessmentCreateSchema = z
 	})
 	.superRefine((data, ctx) => {
 		assessmentStartBeforeEnd(ctx, data.assessmentStartAt, data.assessmentEndAt);
-		assessmentMinimumDuration(ctx, data.assessmentStartAt, data.assessmentEndAt);
+		assessmentMinimumDuration(
+			ctx,
+			data.assessmentStartAt,
+			data.assessmentEndAt,
+		);
 		assessmentMustBeInFuture(ctx, data.assessmentStartAt);
 	});
 
