@@ -1,11 +1,12 @@
-import { httpStatusCode } from "@server/schema/schemaHttpStatusCodes";
-import { defineRoute } from "@server/shared/defineRoute";
+import { httpStatusCode } from "@server/schema/schemaHttpStatusCodes.ts";
+import { defineRoute } from "@server/shared/defineRoute.ts";
 import { Hono } from "hono";
 import z from "zod";
 
-const responseSchema = z
-	.object({ status: z.literal("ok") })
-	.meta({ id: "healthResponse", description: "Service is up and able to handle requests" });
+const responseSchema = z.object({ status: z.literal("ok") }).meta({
+	id: "healthResponse",
+	description: "Service is up and able to handle requests",
+});
 
 const health = defineRoute(
 	{
@@ -21,9 +22,15 @@ const health = defineRoute(
 		},
 	},
 	({ respond }) =>
-		respond(httpStatusCode.ok, { status: "ok" } as const satisfies z.output<typeof responseSchema>),
+		respond(httpStatusCode.ok, { status: "ok" } as const satisfies z.output<
+			typeof responseSchema
+		>),
 );
 
-const healthRoute = new Hono({ strict: false }).get("/health", health.docs, health.handler);
+const healthRoute = new Hono({ strict: false }).get(
+	"/health",
+	health.docs,
+	health.handler,
+);
 
 export { healthRoute };

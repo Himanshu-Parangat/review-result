@@ -1,7 +1,7 @@
 import { Scalar as scalarDocs } from "@scalar/hono-api-reference";
-import { config } from "@server/config";
-import { healthRoute } from "@server/modules/health";
-import type { Config } from "@server/schema/schemaConfig";
+import { config } from "@server/config.ts";
+import { healthRoute } from "@server/modules/health.ts";
+import type { Config } from "@server/schema/schemaConfig.ts";
 import { Hono } from "hono";
 import { openAPIRouteHandler } from "hono-openapi";
 

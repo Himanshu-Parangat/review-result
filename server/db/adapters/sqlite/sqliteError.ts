@@ -1,5 +1,5 @@
 import { SQLiteError } from "bun:sqlite";
-import type { DbError } from "@server/db/dbOperations";
+import type { DbError } from "@server/db/dbOperations.ts";
 import { DrizzleQueryError } from "drizzle-orm";
 
 const SQLITE_CONFLICT = new Set([
@@ -61,7 +61,10 @@ const SQLITE_FATAL = new Set([
 function mapSqliteError(error: unknown): DbError {
 	const dialect = "sqlite";
 
-	if (error instanceof DrizzleQueryError && error.cause instanceof SQLiteError) {
+	if (
+		error instanceof DrizzleQueryError &&
+		error.cause instanceof SQLiteError
+	) {
 		const code = error.cause.code ?? "";
 		const cause = String(error.cause.message);
 

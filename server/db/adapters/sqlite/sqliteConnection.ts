@@ -1,5 +1,5 @@
-import { config } from "@server/config";
-import { ensureWritableParentDirectory } from "@server/shared/filesystem";
+import { config } from "@server/config.ts";
+import { ensureWritableParentDirectory } from "@server/shared/filesystem.ts";
 
 function resolveSqliteDatabasePath() {
 	if (config.dbMode === "memory") {

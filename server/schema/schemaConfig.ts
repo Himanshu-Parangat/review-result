@@ -1,7 +1,8 @@
-import type { ValidConstraints } from "@server/shared/types";
+import type { ValidConstraints } from "@server/shared/types.ts";
 import z from "zod";
 
-const SEMVER_REGEX = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/u;
+const SEMVER_REGEX =
+	/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/u;
 
 const LOG_FILE_SIZE_REGEX = /^[1-9]\d*[kmg]$/iu;
 
@@ -34,7 +35,14 @@ const configConstraints = {
 	},
 
 	sqliteJournalModes: {
-		allowedLiteralValue: ["delete", "truncate", "persist", "memory", "wal", "off"],
+		allowedLiteralValue: [
+			"delete",
+			"truncate",
+			"persist",
+			"memory",
+			"wal",
+			"off",
+		],
 	},
 
 	sqliteSynchronousModes: {
@@ -72,7 +80,15 @@ const configConstraints = {
 	},
 
 	logLevel: {
-		allowedLiteralValue: ["silent", "info", "warn", "error", "debug", "trace", "fatal"],
+		allowedLiteralValue: [
+			"silent",
+			"info",
+			"warn",
+			"error",
+			"debug",
+			"trace",
+			"fatal",
+		],
 	},
 
 	logFormat: {
@@ -100,7 +116,10 @@ const configSchema = z.object({
 
 	serverPort: portSchema,
 
-	name: z.string().min(configConstraints.name.minValue).max(configConstraints.name.maxValue),
+	name: z
+		.string()
+		.min(configConstraints.name.minValue)
+		.max(configConstraints.name.maxValue),
 
 	description: z
 		.string()
@@ -131,9 +150,13 @@ const configSchema = z.object({
 
 	sqliteDbPath: z.string().trim().min(1).default("src/db/store/store.db"),
 
-	sqliteJournalModes: z.enum(configConstraints.sqliteJournalModes.allowedLiteralValue),
+	sqliteJournalModes: z.enum(
+		configConstraints.sqliteJournalModes.allowedLiteralValue,
+	),
 
-	sqliteSynchronousModes: z.enum(configConstraints.sqliteSynchronousModes.allowedLiteralValue),
+	sqliteSynchronousModes: z.enum(
+		configConstraints.sqliteSynchronousModes.allowedLiteralValue,
+	),
 
 	sqliteBusyTimeoutMs: z.coerce
 		.number()
@@ -154,10 +177,17 @@ const configSchema = z.object({
 		.int()
 		.min(configConstraints.sqlitePageSize.minValue)
 		.max(configConstraints.sqlitePageSize.maxValue)
-		.refine(isPowerOfTwo, "sqlitePageSize must be a power of two between 512–65536")
+		.refine(
+			isPowerOfTwo,
+			"sqlitePageSize must be a power of two between 512–65536",
+		)
 		.default(configConstraints.sqlitePageSize.defaultNumberValue),
 
-	sqliteMigrationPath: z.string().trim().min(1).default("migrations/migrationsSqlite"),
+	sqliteMigrationPath: z
+		.string()
+		.trim()
+		.min(1)
+		.default("migrations/migrationsSqlite"),
 
 	mssqlHost: hostSchema,
 
@@ -187,7 +217,11 @@ const configSchema = z.object({
 		.max(configConstraints.mssqlRequestTimeoutMs.maxValue)
 		.default(configConstraints.mssqlRequestTimeoutMs.defaultNumberValue),
 
-	mssqlMigrationPath: z.string().trim().min(1).default("migrations/migrationsMssql"),
+	mssqlMigrationPath: z
+		.string()
+		.trim()
+		.min(1)
+		.default("migrations/migrationsMssql"),
 
 	logLevel: z.enum(configConstraints.logLevel.allowedLiteralValue),
 

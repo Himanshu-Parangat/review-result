@@ -1,7 +1,7 @@
-import { config } from "@server/config";
-import { mssqlConnectionConfig } from "@server/db/adapters/mssql/mssqlConnection";
-import { ensureWritableDirectory } from "@server/shared/filesystem";
-import { drizzleLogger } from "@server/shared/logger";
+import { config } from "@server/config.ts";
+import { mssqlConnectionConfig } from "@server/db/adapters/mssql/mssqlConnection.ts";
+import { ensureWritableDirectory } from "@server/shared/filesystem.ts";
+import { drizzleLogger } from "@server/shared/logger.ts";
 import { drizzle } from "drizzle-orm/node-mssql";
 import { migrate } from "drizzle-orm/node-mssql/migrator";
 import mssql from "mssql";

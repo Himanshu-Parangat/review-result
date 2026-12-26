@@ -1,5 +1,5 @@
-import { app } from "@server/app";
-import { config } from "@server/config";
+import { app } from "@server/app.ts";
+import { config } from "@server/config.ts";
 import index from "../client/index.html";
 
 const server = {
@@ -9,5 +9,4 @@ const server = {
 	routes: { "/": index },
 } as const satisfies Bun.Serve.Options<undefined>;
 
-// biome-ignore lint/style/noDefaultExport: Required by bun
 export default server;

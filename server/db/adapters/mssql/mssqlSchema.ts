@@ -1,12 +1,23 @@
-import { type Assessment, assessmentConstraints } from "@server/schema/schemaAssessment";
-import { coreConstraints } from "@server/schema/schemaCore";
-import { bit, char, datetime2, mssqlTable, nvarchar } from "drizzle-orm/mssql-core";
+import {
+	type Assessment,
+	assessmentConstraints,
+} from "@server/schema/schemaAssessment.ts";
+import { coreConstraints } from "@server/schema/schemaCore.ts";
+import {
+	bit,
+	char,
+	datetime2,
+	mssqlTable,
+	nvarchar,
+} from "drizzle-orm/mssql-core";
 
 const assessmentTable = mssqlTable("assessment", {
 	assessmentId: char({ length: coreConstraints.id.exactValue })
 		.$type<Assessment["assessmentId"]>()
 		.primaryKey(),
-	assessmentLabel: nvarchar({ length: coreConstraints.label.maxValue }).notNull().unique(),
+	assessmentLabel: nvarchar({ length: coreConstraints.label.maxValue })
+		.notNull()
+		.unique(),
 	assessmentSubject: nvarchar({
 		length: assessmentConstraints.assessmentSubject.maxValue,
 	}).notNull(),

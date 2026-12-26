@@ -1,1 +1,2 @@
+/* biome-ignore lint/nursery/useLayeredStyles: Tailwind defines its own layers */
 @import "tailwindcss";

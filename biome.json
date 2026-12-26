@@ -1,87 +1,107 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
-
-	"assist": {
-		"actions": {
-			"source": {
-				"organizeImports": "on",
-				"useSortedPackageJson": "on"
-			}
-		},
-		"enabled": true
-	},
-
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
 	"files": {
-		"ignoreUnknown": false
+		"ignoreUnknown": false,
+		"includes": ["**", "!!**/migrations"]
 	},
-
-	"formatter": {
-		"attributePosition": "auto",
-		"bracketSpacing": true,
-		"enabled": true,
-		"expand": "auto",
-		"indentStyle": "tab",
-		"indentWidth": 2,
-		"lineEnding": "lf",
-		"lineWidth": 100
-	},
-
-	"javascript": {
-		"globals": ["Bun"],
-		"formatter": {
-			"arrowParentheses": "always",
-			"bracketSameLine": false,
-			"jsxQuoteStyle": "double",
-			"quoteProperties": "asNeeded",
-			"quoteStyle": "double",
-			"semicolons": "always",
-			"trailingCommas": "all"
-		}
-	},
-
-	"json": {
-		"formatter": {
-			"trailingCommas": "none"
-		}
-	},
-
-	"linter": {
-		"domains": {
-			"project": "recommended",
-			"test": "recommended"
-		},
-		"enabled": true,
-
-		"rules": {
-			"complexity": {
-				"useLiteralKeys": "off"
-			},
-
-			"correctness": "error",
-			"performance": "warn",
-			"preset": "all",
-			"security": "error",
-
-			"style": {
-				"noDefaultExport": "warn",
-				"preset": "all",
-				"useAsConstAssertion": "warn",
-
-				"useConst": "error",
-				"useDefaultParameterLast": "warn",
-				"useEnumInitializers": "warn",
-				"useExplicitLengthCheck": "warn",
-				"useImportType": "error",
-				"useNodejsImportProtocol": "error",
-				"useTemplate": "warn"
-			},
-			"suspicious": "error"
-		}
-	},
-
 	"vcs": {
 		"clientKind": "git",
 		"enabled": true,
 		"useIgnoreFile": true
-	}
+	},
+	"linter": {
+		"domains": {
+			"drizzle": "all",
+			"project": "all",
+			"react": "all",
+			"tailwind": "all",
+			"types": "all"
+		},
+		"enabled": true,
+		"rules": {
+			"a11y": "error",
+			"complexity": "error",
+			"correctness": "error",
+			"nursery": "error",
+			"performance": "error",
+			"security": "error",
+			"style": "error",
+			"suspicious": "error"
+		}
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab"
+	},
+	"assist": {
+		"actions": {
+			"source": {
+				"noDuplicateClasses": "on",
+				"organizeImports": "on"
+			}
+		},
+		"enabled": true
+	},
+	"overrides": [
+		{
+			"includes": ["**"],
+			"linter": {
+				"rules": {
+					"complexity": {
+						"useLiteralKeys": "off"
+					},
+					"correctness": {
+						"noUnresolvedImports": "off",
+						"useQwikValidLexicalScope": "off"
+					},
+					"nursery": {
+						"noExcessiveStatementsPerFunction": "off",
+						"useConsistentFunctionStyle": "off",
+						"useExplicitReturnType": "off",
+						"useExplicitType": "off"
+					}
+				}
+			},
+			"css": {
+				"parser": {
+					"tailwindDirectives": true
+				}
+			},
+			"javascript": {
+				"formatter": {
+					"quoteStyle": "double"
+				}
+			}
+		},
+		{
+			"includes": ["server/**/*.ts"],
+			"javascript": {
+				"globals": ["Bun"]
+			},
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noNodejsModules": "off"
+					},
+					"nursery": {
+						"noBunModules": "off"
+					}
+				}
+			}
+		},
+		{
+			"includes": [
+				"server/index.ts",
+				"server/db/adapters/sqlite/sqliteConfig.ts",
+				"server/db/adapters/mssql/mssqlConfig.ts"
+			],
+			"linter": {
+				"rules": {
+					"style": {
+						"noDefaultExport": "off"
+					}
+				}
+			}
+		}
+	]
 }
